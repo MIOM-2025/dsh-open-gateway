@@ -33,16 +33,23 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
 .opt input{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin:0;border:1px solid #f9fafb;border-radius:4px;background:transparent;position:relative;cursor:pointer}
 .opt input:checked{background:#f9fafb}
 .opt input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:1.5px solid #151517;border-top:0;border-left:0;transform:rotate(45deg)}
-.btn{width:132px;height:40px;border:0;border-radius:999px;background:#f9fafb;color:#0e1012;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;margin-top:32px;transition:width .32s cubic-bezier(.16,1,.3,1),opacity .18s ease,transform .12s ease}
-.tg.expanded .btn{width:270px;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:132px;height:40px;border:0;border-radius:999px;background:#f9fafb;color:#0e1012;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;margin-top:32px;transition:width .32s cubic-bezier(.16,1,.3,1),margin-top .32s cubic-bezier(.16,1,.3,1),opacity .18s ease,transform .32s cubic-bezier(.16,1,.3,1)}
+.tg.expanded .btn{width:270px;margin-top:10px;transform:translateY(-64px);transition-duration:.52s}
 .btn:active{transform:scale(.985)}
 .btn:disabled{opacity:.55;cursor:default}
 .btn.done{width:132px}
 .labels{position:relative;display:inline-block;min-width:24px;height:18px;line-height:18px;vertical-align:middle}
 .labels span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;transition:opacity .2s ease}
 .labels .l2{opacity:0}.btn.done .l1{opacity:0}.btn.done .l2{opacity:1}
-.err{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:100%;height:20px;line-height:20px;margin-top:8px;color:#ff8a8a;font-size:11px;opacity:0;pointer-events:none;transition:opacity .18s ease}
-.err.show{opacity:1}
+.btn .ring{display:none;width:14px;height:14px}
+.btn .ring svg{display:block;width:100%;height:100%}
+.btn .ring circle{fill:none;stroke-width:2}
+.btn .ring .track{stroke:rgba(14,16,18,.28)}
+.btn .ring .arc{stroke:#0e1012;stroke-linecap:round;stroke-dasharray:28 72;stroke-dashoffset:0;animation:tokendash .7s linear infinite}
+.btn.loading .ring{display:inline-block}
+@keyframes tokendash{to{stroke-dashoffset:-100}}
+.err{position:absolute;left:50%;top:100%;transform:translateX(-50%) scale(.78);transform-origin:top center;width:100%;height:20px;line-height:20px;margin-top:8px;color:#ff8a8a;font-size:11px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.9,.3,1.12)}
+.err.show{opacity:1;transform:translateX(-50%) scale(1)}
 </style></head>
 <body>
 <div class="tg" id="tg">
@@ -56,7 +63,7 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
     <div class="opts"><label class="opt"><input type="checkbox" id="remember"> 保留验证身份</label></div>
   </div>
   <div class="err" id="err" role="alert"></div>
-  <button class="btn" id="go" type="button"><span class="labels"><span class="l1">验证</span><span class="l2">__FINAL_LABEL__</span></span></button>
+  <button class="btn" id="go" type="button"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="track" cx="8" cy="8" r="6.5"></circle><circle class="arc" cx="8" cy="8" r="6.5" pathLength="100"></circle></svg></span><span class="labels"><span class="l1">验证</span><span class="l2">__FINAL_LABEL__</span></span></button>
 </div>
 <script>
 (function(){
@@ -75,11 +82,11 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
     if(done||busy) return;
     if(!expanded){ expand(); return; }
     var value=input.value.trim(); if(!value){ fail('请输入 Token'); return; }
-    busy=true; btn.disabled=true; err.classList.remove('show');
+    busy=true; btn.disabled=true; btn.classList.add('loading'); err.classList.remove('show');
     fetch('/dsh-lan/token-unlock',{method:'POST',headers:{'content-type':'application/json','x-dsh-gate-json':'1'},body:JSON.stringify({token:value,remember:remember.checked}),credentials:'same-origin',cache:'no-store'})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||!j.ok) throw new Error(j.error||'Token 不正确'); return j; }); })
-      .then(function(){ done=true; busy=false; btn.classList.add('done'); root.classList.remove('expanded'); setTimeout(function(){ location.replace('/'); },650); })
-      .catch(function(e){ busy=false; btn.disabled=false; fail((e&&e.message)||'Token 不正确'); });
+      .then(function(){ done=true; busy=false; btn.classList.remove('loading'); btn.classList.add('done'); root.classList.remove('expanded'); setTimeout(function(){ if(location.protocol!=='file:') location.replace('/'); },650); })
+      .catch(function(e){ busy=false; btn.disabled=false; btn.classList.remove('loading'); fail((e&&e.message)||'Token 不正确'); });
   });
   input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
 })();
