@@ -5,21 +5,30 @@
 html,body{margin:0;width:100%;height:100%;background:#151517;color:#f9fafb;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif}
 body{display:flex;align-items:center;justify-content:center;padding:24px}
 .tg{position:relative;width:min(92vw,270px);display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .32s cubic-bezier(.16,1,.3,1)}
-.tg.expanded{transform:translateY(-18px);transition-duration:.52s}
+.tg.expanded{transform:translateY(-45px);transition-duration:.52s}
 .mark{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#f9fafb}
 .mark svg{width:40px;height:40px;display:block;overflow:visible}
 .mark .q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"DejaVu Sans",sans-serif;font-size:24px;font-weight:700;line-height:1;color:#fff;mix-blend-mode:difference}
 .title{margin-top:8px;height:22px;line-height:22px;color:#cfd3d6;font-size:12px;letter-spacing:.02em;white-space:nowrap}
 .title b{display:inline;color:#f9fafb;font-size:12px;font-weight:600;margin-right:2px}
 .fields{width:100%;height:0;overflow:hidden;pointer-events:none;transition:height .45s cubic-bezier(.16,1,.3,1)}
-.tg.expanded .fields{height:92px;pointer-events:auto}
-.field{position:relative;width:100%;margin-top:16px}
-.input{width:100%;height:40px;border-radius:21px;border:1px solid #f9fafb;background:transparent;color:#f9fafb;padding:0 42px 0 17px;font:inherit;font-size:12.5px;outline:none}
+.tg.expanded .fields{height:146px;pointer-events:auto;transition-duration:.52s}
+.field{position:relative;width:100%;margin-top:16px;transform:translateY(-14px) scale(.9);transform-origin:center;transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.tg.expanded .field{transform:none;transition-duration:.52s}
+.field .draw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .01s linear .3s}
+.field .draw rect{fill:none;stroke:#f9fafb;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1.015;stroke-dashoffset:1.015;transition:stroke-dashoffset .3s cubic-bezier(.16,1,.3,1)}
+.tg.expanded .field .draw{opacity:1;transition:opacity .01s linear}
+.tg.expanded .field .draw rect{stroke-dashoffset:0;transition-duration:.52s}
+.field .input,.field .eye,.field .copy{opacity:0;transition:opacity .16s ease}
+.tg.expanded .field .input,.tg.expanded .field .eye,.tg.expanded .field .copy{opacity:1;transition-duration:.28s}
+.input{width:100%;height:40px;border-radius:21px;border:1px solid transparent;background:transparent;color:#f9fafb;padding:0 78px 0 17px;font:inherit;font-size:12.5px;outline:none}
 .input::placeholder{color:#adb2b8}
 .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;background:transparent;padding:0;cursor:pointer;color:#adb2b8;display:flex;align-items:center;justify-content:center}
+.copy{position:absolute;right:38px;top:50%;transform:translateY(-50%);height:26px;padding:0 6px;border:0;border-radius:7px;background:transparent;color:#cfd3d6;font:inherit;font-size:11px;cursor:pointer}
 .eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .eye .off{display:none}.eye.on .off{display:block}.eye.on .on{display:none}
-.opts{display:flex;justify-content:center;align-items:center;padding:11px 4px 0;font-size:11.5px;color:#cfd3d6}
+.opts{display:flex;justify-content:center;align-items:center;padding:11px 4px 0;font-size:11.5px;color:#cfd3d6;opacity:0;transform:translateY(-8px);transition:opacity .16s ease,transform .32s cubic-bezier(.16,1,.3,1)}
+.tg.expanded .opts{opacity:1;transform:none;transition:opacity .28s ease,transform .52s cubic-bezier(.16,1,.3,1)}
 .opt{display:flex;align-items:center;gap:7px;cursor:pointer}
 .opt input{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin:0;border:1px solid #f9fafb;border-radius:4px;background:transparent;position:relative;cursor:pointer}
 .opt input:checked{background:#f9fafb}
@@ -43,7 +52,7 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
   </div>
   <div class="title"><b>为确保安全</b>，请先验证 Token</div>
   <div class="fields">
-    <div class="field"><input id="token" class="input" type="password" placeholder="Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="eye" class="eye" type="button" aria-label="显示 Token"><svg class="on" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0112 6c6 0 9.5 6 9.5 6-1 1.5-3.1 3.7-6 4.7M6.2 6.4C4 8 2.5 12 2.5 12s3.5 6 9.5 6c1.3 0 2.5-.3 3.6-.7"/></svg></button></div>
+    <div class="field"><input id="token" class="input" type="password" placeholder="Token" autocomplete="off" autocapitalize="off" spellcheck="false"><svg class="draw" viewBox="0 0 270 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0.5" y="0.5" width="269" height="39" rx="19.5" pathLength="1"></rect></svg><button id="copy" class="copy" type="button">复制</button><button id="eye" class="eye" type="button" aria-label="显示 Token"><svg class="on" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0112 6c6 0 9.5 6 9.5 6-1 1.5-3.1 3.7-6 4.7M6.2 6.4C4 8 2.5 12 2.5 12s3.5 6 9.5 6c1.3 0 2.5-.3 3.6-.7"/></svg></button></div>
     <div class="opts"><label class="opt"><input type="checkbox" id="remember"> 保留验证身份</label></div>
   </div>
   <div class="err" id="err" role="alert"></div>
@@ -51,15 +60,21 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
 </div>
 <script>
 (function(){
-  var root=document.getElementById('tg'), input=document.getElementById('token'), eye=document.getElementById('eye'), btn=document.getElementById('go'), remember=document.getElementById('remember'), err=document.getElementById('err');
+  var root=document.getElementById('tg'), input=document.getElementById('token'), eye=document.getElementById('eye'), copy=document.getElementById('copy'), btn=document.getElementById('go'), remember=document.getElementById('remember'), err=document.getElementById('err');
   var expanded=false, busy=false, done=false;
-  function expand(){ if(expanded) return; expanded=true; root.classList.add('expanded'); setTimeout(function(){ try{input.focus();}catch(e){} },160); }
+  function expand(){ if(expanded) return; expanded=true; root.classList.add('expanded'); }
   function fail(msg){ err.textContent=msg; err.classList.add('show'); setTimeout(function(){err.classList.remove('show');},2600); }
-  eye.addEventListener('click',function(){ var show=input.type==='password'; input.type=show?'text':'password'; eye.classList.toggle('on',show); eye.setAttribute('aria-label',show?'隐藏 Token':'显示 Token'); input.focus(); });
+  copy.addEventListener('click',function(){
+    var v=input.value; if(!v){ fail('请先输入 Token'); return; }
+    var done=function(){ copy.textContent='已复制'; setTimeout(function(){ copy.textContent='复制'; },1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(done).catch(function(){ fallbackCopy(v,done); }); } else fallbackCopy(v,done);
+  });
+  function fallbackCopy(v,ok){ try{ var a=document.createElement('textarea'); a.value=v; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); }catch(e){ fail('复制失败'); } }
+  eye.addEventListener('click',function(){ var show=input.type==='password'; input.type=show?'text':'password'; eye.classList.toggle('on',show); eye.setAttribute('aria-label',show?'隐藏 Token':'显示 Token'); });
   btn.addEventListener('click',function(){
     if(done||busy) return;
     if(!expanded){ expand(); return; }
-    var value=input.value.trim(); if(!value){ fail('请输入 Token'); input.focus(); return; }
+    var value=input.value.trim(); if(!value){ fail('请输入 Token'); return; }
     busy=true; btn.disabled=true; err.classList.remove('show');
     fetch('/dsh-lan/token-unlock',{method:'POST',headers:{'content-type':'application/json','x-dsh-gate-json':'1'},body:JSON.stringify({token:value,remember:remember.checked}),credentials:'same-origin',cache:'no-store'})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||!j.ok) throw new Error(j.error||'Token 不正确'); return j; }); })
