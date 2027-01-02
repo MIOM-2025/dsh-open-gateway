@@ -7,7 +7,7 @@ button:focus,input:focus,button:focus-visible,input:focus-visible,button:active,
 html,body{margin:0;width:100%;height:100%;background:#151517;color:#f9fafb;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif}
 body{display:flex;align-items:center;justify-content:center;padding:24px}
 .tg{position:relative;width:min(92vw,270px);display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .32s cubic-bezier(.16,1,.3,1)}
-.tg.expanded{transform:translateY(-45px);transition-duration:.52s}
+.tg.expanded{transform:translateY(0);transition-duration:.52s}
 .mark{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#f9fafb;animation:tokenRise .5s cubic-bezier(.16,1,.3,1) .04s backwards}
 .mark svg{position:absolute;inset:0;width:40px;height:40px;display:block;overflow:visible;transition:opacity .35s ease}
 .mark svg.filled{opacity:0;fill:currentColor}
@@ -22,7 +22,7 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
 .tg.success .wordmark{opacity:1;transition-delay:.24s}
 .title b{display:inline;color:#f9fafb;font-size:12px;font-weight:600;margin-right:2px}
 .fields{width:100%;height:0;overflow:hidden;pointer-events:none;transition:height .45s cubic-bezier(.16,1,.3,1)}
-.tg.expanded .fields{height:146px;pointer-events:auto;transition-duration:.52s}
+.tg.expanded .fields{height:82px;pointer-events:auto;transition-duration:.52s}
 .field{position:relative;width:100%;margin-top:16px;transform:translateY(-14px) scale(.9);transform-origin:center;transition:transform .32s cubic-bezier(.16,1,.3,1)}
 .tg.expanded .field.two{transition-delay:.08s}
 .field.two .draw rect{transition-duration:.22s}
@@ -47,7 +47,7 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
 .opt input:checked{background:#f9fafb}
 .opt input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:1.5px solid #151517;border-top:0;border-left:0;transform:rotate(45deg)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:132px;height:40px;border:0;border-radius:999px;background:#f9fafb;color:#0e1012;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;margin-top:32px;transition:width .32s cubic-bezier(.16,1,.3,1),margin-top .32s cubic-bezier(.16,1,.3,1),opacity .18s ease,transform .32s cubic-bezier(.16,1,.3,1)}
-.tg.expanded .btn{width:270px;margin-top:10px;transform:translateY(-64px);transition-duration:.52s}
+.tg.expanded .btn{width:270px;margin-top:10px;transform:none;transition-duration:.52s}
 .btn:active{transform:scale(.985)}
 .btn{animation:tokenPop .45s cubic-bezier(.16,1,.3,1) .18s backwards}
 @keyframes tokenRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
