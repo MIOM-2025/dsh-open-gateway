@@ -48,7 +48,7 @@ const TOKEN_WHALE_PATH = (() => {
     if (!m) return '';
     const svg = Buffer.from(m[1].split(',')[1] || '', 'base64').toString('utf8');
     const d = svg.match(/\sd="([^"]+)"/);
-    return d ? d[1] : '';
+    return d ? d[1].split(/(?=M)/)[0] : '';
   } catch { return ''; }
 })();
 
