@@ -51,6 +51,21 @@ const TOKEN_WHALE_PATH = (() => {
     return d ? d[1].split(/(?=M)/)[0] : '';
   } catch { return ''; }
 })();
+const TOKEN_WHALE_FULL_PATH = (() => {
+  try {
+    const m = BOOT_GATE_JS.match(/var WHALE_SRC = "([^"]+)"/);
+    if (!m) return '';
+    const svg = Buffer.from(m[1].split(',')[1] || '', 'base64').toString('utf8');
+    const d = svg.match(/\sd="([^"]+)"/);
+    return d ? d[1] : '';
+  } catch { return ''; }
+})();
+const TOKEN_BRAND_SVG = (() => {
+  try {
+    const m = BOOT_GATE_JS.match(/var BRAND_SVG = ("(?:[^"\\]|\\.)*");/);
+    return m ? JSON.parse(m[1]) : '';
+  } catch { return ''; }
+})();
 
 function hashPassword(password) {
   const salt = randomBytes(16).toString('hex');
@@ -339,7 +354,7 @@ export function apply(ctx) {
     const covered = publicMode ? cfg.gate.public !== false : cfg.gate.lan !== false;
     const label = (locked && covered) ? '登录' : '进入';
     let html = TOKEN_GATE_HTML || '';
-    html = html.replace('__WHALE_PATH__', TOKEN_WHALE_PATH || '').replace('__FINAL_LABEL__', label);
+    html = html.replace('__WHALE_PATH__', TOKEN_WHALE_PATH || '').replace('__WHALE_FILL_PATH__', TOKEN_WHALE_FULL_PATH || '').replace('__BRAND_SVG__', TOKEN_BRAND_SVG || '<span>deepseek HARNESS</span>').replace('__FINAL_LABEL__', label);
     return html;
   }
 
