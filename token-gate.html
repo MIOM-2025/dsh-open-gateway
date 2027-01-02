@@ -103,11 +103,11 @@ body{display:flex;align-items:center;justify-content:center;padding:24px}
     if(done||busy) return;
     if(!expanded){ expand(); return; }
     var value=input.value.trim(); if(!value){ fail('请输入 Token'); return; }
-    busy=true; btn.disabled=true; btn.classList.add('loading'); err.classList.remove('show');
+    busy=true; btn.disabled=true; btn.classList.add('loading'); root.classList.remove('expanded'); err.classList.remove('show');
     fetch('/dsh-lan/token-unlock',{method:'POST',headers:{'content-type':'application/json','x-dsh-gate-json':'1'},body:JSON.stringify({token:value,remember:remember.checked}),credentials:'same-origin',cache:'no-store'})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||!j.ok) throw new Error(j.error||'Token 不正确'); return j; }); })
-      .then(function(){ done=true; busy=false; btn.classList.remove('loading'); btn.disabled=false; btn.classList.add('done'); root.classList.add('success'); root.classList.remove('expanded'); setTimeout(function(){ if(location.protocol!=='file:') location.replace('/'); },1000); })
-      .catch(function(e){ busy=false; btn.disabled=false; btn.classList.remove('loading'); fail((e&&e.message)||'Token 不正确'); });
+      .then(function(){ done=true; busy=false; btn.classList.remove('loading'); btn.disabled=false; btn.classList.add('done'); root.classList.add('success'); setTimeout(function(){ if(location.protocol!=='file:') location.replace('/'); },1000); })
+      .catch(function(e){ busy=false; btn.disabled=false; btn.classList.remove('loading'); root.classList.remove('expanded'); setTimeout(function(){ root.classList.add('expanded'); fail((e&&e.message)||'Token 不正确'); },430); });
   });
   input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
 })();
